@@ -1,0 +1,17 @@
+
+# .vscodeignore 内容
+.vscode/**
+.vscode-test/**
+src/**
+dict-server/**
+node_modules/**
+*.vsix
+.gitignore
+.eslintrc.json
+tsconfig.json
+esbuild.js
+
+# 确保以下文件被包含
+!bin/**
+!dictionary.json
+!dist/**

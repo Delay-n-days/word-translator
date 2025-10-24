@@ -1,0 +1,55 @@
+{
+  "name": "word-translator",
+  "displayName": "Word Translator (Rust)",
+  "description": "Fast local dictionary translator powered by Rust",
+  "version": "0.0.1",
+  "publisher": "hujintao",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Word Translator",
+      "properties": {
+        "wordTranslator.maxDisplayLength": {
+          "type": "number",
+          "default": 50,
+          "description": "翻译显示的最大字符数"
+        },
+        "wordTranslator.statusBarAlignment": {
+          "type": "string",
+          "default": "right-low",
+          "enum": ["left", "right-low", "right-high"],
+          "enumDescriptions": [
+            "左侧显示",
+            "右侧靠左（优先级低，推荐）",
+            "右侧靠右（优先级高）"
+          ],
+          "description": "状态栏显示位置"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
